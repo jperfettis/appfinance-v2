@@ -1,0 +1,112 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Ingresar Calificación{% endblock %}
+
+{% block content %}
+<div class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-2xl border-t-8 border-green-500">
+        
+        <header class="flex justify-between items-center mb-6 border-b pb-3">
+            <h2 class="text-2xl font-semibold text-slate-800 flex items-center">
+                Ingresar Calificación
+            </h2>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-slate-400 cursor-pointer hover:text-red-500 transition-colors">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </header>
+
+        <form method="POST" action="{% url 'ingresar_calificaciones_view' %}" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+
+                <div class="space-y-4">
+                    {% comment %} Campo Mercado {% endcomment %}
+                    <div class="flex items-center">
+                        <label for="id_mercado" class="w-32 text-sm font-medium text-slate-600">Mercado</label>
+                        <input type="text" id="id_mercado" name="mercado" value="AC" class="flex-grow bg-yellow-100 border border-yellow-300 rounded-lg p-2 text-sm text-slate-700 shadow-sm focus:ring-yellow-500 focus:border-yellow-500" required>
+                    </div>
+
+                    {% comment %} Campo Instrumento {% endcomment %}
+                    <div class="flex items-center">
+                        <label for="id_instrumento" class="w-32 text-sm font-medium text-slate-600">Instrumento</label>
+                        <input type="text" id="id_instrumento" name="instrumento" class="flex-grow bg-yellow-100 border border-yellow-300 rounded-lg p-2 text-sm text-slate-700 shadow-sm focus:ring-yellow-500 focus:border-yellow-500" required>
+                    </div>
+                    
+                    {% comment %} Campo Descripción {% endcomment %}
+                    <div class="flex items-center">
+                        <label for="id_descripcion" class="w-32 text-sm font-medium text-slate-600">Descripción</label>
+                        <input type="text" id="id_descripcion" name="descripcion" class="flex-grow bg-yellow-100 border border-yellow-300 rounded-lg p-2 text-sm text-slate-700 shadow-sm focus:ring-yellow-500 focus:border-yellow-500" required>
+                    </div>
+
+                    {% comment %} Campo Fecha Pago {% endcomment %}
+                    <div class="flex items-center">
+                        <label for="id_fecha_pago" class="w-32 text-sm font-medium text-slate-600">Fecha Pago</label>
+                        <div class="flex-grow relative">
+                             <input type="text" id="id_fecha_pago" name="fecha_pago" placeholder="DD-MM-YYYY" class="w-full bg-yellow-100 border border-yellow-300 rounded-lg p-2 text-sm text-slate-700 shadow-sm focus:ring-yellow-500 focus:border-yellow-500" required>
+                             <span class="absolute right-2 top-1/2 transform -translate-y-1/2 cursor-pointer">
+                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-slate-500">
+                                     <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" clip-rule="evenodd" />
+                                 </svg>
+                             </span>
+                        </div>
+                    </div>
+                    
+                    {% comment %} Campo Secuencia Evento {% endcomment %}
+                    <div class="flex items-center">
+                        <label for="id_secuencia" class="w-32 text-sm font-medium text-slate-600">Secuencia Evento</label>
+                        <input type="number" id="id_secuencia" name="secuencia_evento" value="100000807" class="flex-grow bg-slate-100 border border-slate-300 rounded-lg p-2 text-sm text-slate-700 shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    
+                    {% comment %} Campo Dividendo {% endcomment %}
+                    <div class="flex items-center">
+                        <label for="id_dividendo" class="w-32 text-sm font-medium text-slate-600">Dividendo</label>
+                        <input type="number" step="0.01" id="id_dividendo" name="dividendo" value="0" class="flex-grow bg-slate-100 border border-slate-300 rounded-lg p-2 text-sm text-slate-700 shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+
+                    {% comment %} Campo Valor Histórico {% endcomment %}
+                    <div class="flex items-center">
+                        <label for="id_valor_historico" class="w-32 text-sm font-medium text-slate-600">Valor Histórico</label>
+                        <input type="text" id="id_valor_historico" name="valor_historico" value="0,00000000" class="flex-grow bg-slate-100 border border-slate-300 rounded-lg p-2 text-sm text-slate-700 shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-10">
+                    
+                    {% comment %} Campo Factor de Actualización {% endcomment %}
+                    <div class="flex items-center">
+                        <label for="id_factor" class="w-40 text-sm font-medium text-slate-600">Factor de Actualización</label>
+                        <input type="number" id="id_factor" name="factor_actualizacion" value="0" class="flex-grow bg-slate-100 border border-slate-300 rounded-lg p-2 text-sm text-slate-700 shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    
+                    {% comment %} Campo Año {% endcomment %}
+                    <div class="flex items-center">
+                        <label for="id_anio" class="w-40 text-sm font-medium text-slate-600">Año</label>
+                        <input type="number" id="id_anio" name="anio" value="2025" class="flex-grow bg-slate-100 border border-slate-300 rounded-lg p-2 text-sm text-slate-700 shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    
+                    {% comment %} Campo ISFUT (Checkbox) {% endcomment %}
+                    <div class="flex items-center pt-2">
+                        <label for="id_isfut" class="w-40 text-sm font-medium text-slate-600">ISFUT</label>
+                        <input type="checkbox" id="id_isfut" name="isfut" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-8 border-t mt-8">
+                <button type="button" onclick="window.history.back()" class="px-6 py-2 border border-slate-400 text-slate-700 font-semibold rounded-lg hover:bg-slate-100 transition-colors mr-3">
+                    CANCELAR
+                </button>
+                <button type="submit" class="px-6 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-lg shadow-md transition-colors">
+                    INGRESAR
+                </button>
+            </div>
+            
+        </form>
+
+    </div>
+</div>
+{% endblock content %}
